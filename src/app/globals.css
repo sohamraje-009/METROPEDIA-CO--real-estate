@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f5f2ec;
+  --foreground: #121722;
+  --surface: #151b28;
+  --muted: #6f7783;
+  --card: rgba(255, 255, 255, 0.1);
+  --card-border: rgba(255, 255, 255, 0.24);
+  --gold: #c7a35f;
+  --gold-soft: #e6d6b6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(199, 163, 95, 0.15), transparent 32%),
+    radial-gradient(circle at 80% 30%, rgba(24, 33, 52, 0.1), transparent 36%),
+    var(--background);
+  color: var(--foreground);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-background {
+    background-color: var(--background);
+  }
+
+  .text-foreground {
+    color: var(--foreground);
+  }
+
+  .text-muted {
+    color: var(--muted);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(120deg, #f2e8d0, #c7a35f 42%, #8f6f32);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .section-pad {
+    @apply px-5 py-20 sm:px-10 lg:px-20;
+  }
+}
